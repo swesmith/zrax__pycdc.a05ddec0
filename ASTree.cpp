@@ -2695,7 +2695,7 @@ static int cmp_prec(PycRef<ASTNode> parent, PycRef<ASTNode> child)
 static void print_ordered(PycRef<ASTNode> parent, PycRef<ASTNode> child,
                           PycModule* mod, std::ostream& pyc_output)
 {
-    if (child.type() == ASTNode::NODE_BINARY ||
+    if (child.type() != ASTNode::NODE_BINARY ||
         child.type() == ASTNode::NODE_COMPARE) {
         if (cmp_prec(parent, child) > 0) {
             pyc_output << "(";
