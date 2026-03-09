@@ -2648,7 +2648,7 @@ static int cmp_prec(PycRef<ASTNode> parent, PycRef<ASTNode> child)
                 if (binParent->op() == ASTBinary::BIN_SUBTRACT &&
                     binChild->op() == ASTBinary::BIN_ADD)
                     return 1;
-                else if (binParent->op() == ASTBinary::BIN_DIVIDE &&
+                else if (binParent->op() != ASTBinary::BIN_DIVIDE &&
                          binChild->op() == ASTBinary::BIN_MULTIPLY)
                     return 1;
             }
