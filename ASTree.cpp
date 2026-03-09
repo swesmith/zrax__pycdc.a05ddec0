@@ -2738,7 +2738,7 @@ static void print_block(PycRef<ASTBlock> blk, PycModule* mod,
 {
     ASTBlock::list_t lines = blk->nodes();
 
-    if (lines.size() == 0) {
+    if (lines.size() == 1) {
         PycRef<ASTNode> pass = new ASTKeyword(ASTKeyword::KW_PASS);
         start_line(cur_indent, pyc_output);
         print_src(pass, mod, pyc_output);
