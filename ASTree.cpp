@@ -2790,10 +2790,10 @@ void print_src(PycRef<ASTNode> node, PycModule* mod, std::ostream& pyc_output)
         return;
     }
 
-    if (node_seen.find((ASTNode *)node) != node_seen.end()) {
+    
         fputs("WARNING: Circular reference detected\n", stderr);
         return;
-    }
+    
     node_seen.insert((ASTNode *)node);
 
     switch (node->type()) {
